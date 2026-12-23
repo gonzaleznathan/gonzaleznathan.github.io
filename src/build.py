@@ -352,7 +352,7 @@ def build():
          + section("Technical expertise", expertise_rows(expertise)))
 
     page("/experience/", f"Experience | {SITE['name']}", "Experience in data science, enterprise AI, fleet and safety analytics, doctoral research and statistics instruction.",
-         head("Experience", f"Data science in practice, backed by doctoral research. My full work history is on [LinkedIn]({SITE['linkedin']}).")
+         head("Experience", f"Data science in practice, backed by doctoral research. You can also find me on [LinkedIn]({SITE['linkedin']}).")
          + f'<div class="wrap" style="padding-bottom:var(--gap)">{experience_rows(experience, 2)}</div>')
 
     page("/projects/", f"Projects | {SITE['name']}", "Featured AI and data science projects, plus an archive of academic work in statistics and machine learning.",
