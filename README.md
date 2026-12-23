@@ -21,12 +21,12 @@ Do not edit the generated `.html` files, `sitemap.xml` or `robots.txt`: the next
 
 | To add | Do this |
 |---|---|
-| Résumé | Save it as `assets/nathan-gonzalez-resume.pdf`. Links appear in the menu, home, contact and footer. |
+| Résumé | Save it as `assets/nathan-gonzalez-resume.pdf`, leaving out your phone number and street address. Links appear in the menu, home, contact and footer. |
 | Photo | Save it as `assets/img/portrait.webp`. It replaces the monogram. |
 | Email | Set `email` in `site.json`. |
-| A job | Add `{"title", "organization", "dates", "details": []}` to `roles` in `experience.json`. |
+| A job | Copy an entry in `experience.json`. Give it a `highlight` line to show it on the home page. |
 | A certification | Add `{"name", "issuer", "year"}` to `certifications` in `education.json`. |
-| Research figures, results or publications | Fill in `figures`, `results` or `publications` in `research.json`. |
+| Research figures, results or publications | Fill in `figures`, `methods`, `results` or `publications` in `research.json`. |
 | A finished project | Complete its file in `src/data/projects/`, using LLM Evaluation Lab as the model, and set `status` to `published`. The build stops if anything required is missing. |
 
 Projects marked `draft` never appear on the site.

@@ -1,14 +1,29 @@
 {
   "paragraphs": [
-    "I'm a Data Scientist working across applied AI, machine learning and statistical modeling, with doctoral training in how language models behave and how to measure it.",
+    "I'm a Data Scientist at Loyal Source Government Services, where I build enterprise AI applications, analytics and document workflows, and train colleagues to use AI reliably.",
     "My first degree was in statistics, and it still shapes how I work: decide what would count as evidence, measure it fairly, and say how certain the answer is. My Ph.D. in Big Data Analytics extended that to large language models, asking whether they can infer relationships from text, how to test them on language whose structure is known exactly, and how generated text can be adapted to fit a network.",
     "I care about systems that hold up when someone checks them. That means clear baselines, visible failures, and limits stated next to the results."
   ],
   "interests": [
-    ["Natural language processing", "The capabilities of NLP and large language models."],
-    ["Machine learning", "Building and refining algorithms for predictive modeling and data analysis."],
-    ["Data science", "Statistical and computational techniques that draw useful insight from data."],
-    ["Thematic networks and LLM-driven market analysis", "How large language models can identify emerging financial trends to inform stock prediction strategies."],
-    ["Human-computer interaction", "Improving user experiences through data-driven methods."]
+    [
+      "Natural language processing",
+      "The capabilities of NLP and large language models."
+    ],
+    [
+      "Machine learning",
+      "Building and refining algorithms for predictive modeling and data analysis."
+    ],
+    [
+      "Data science",
+      "Statistical and computational techniques that draw useful insight from data."
+    ],
+    [
+      "Thematic networks and LLM-driven market analysis",
+      "How large language models can identify emerging financial trends to inform stock prediction strategies."
+    ],
+    [
+      "Human-computer interaction",
+      "Improving user experiences through data-driven methods."
+    ]
   ]
 }

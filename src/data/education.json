@@ -1,7 +1,21 @@
 {
   "degrees": [
-    {"degree": "Ph.D. in Big Data Analytics", "school": "University of Central Florida", "year": "2025", "detail": "Dissertation: Large Language Models and Networks: Edge Proposal, Synthetic Corpora, and Adaptive Node Generation", "link": ["Read about the research", "/research/"]},
-    {"degree": "B.S. in Statistics", "school": "University of Central Florida", "year": "2021", "detail": "Minor in Mathematics"}
+    {
+      "degree": "Ph.D. in Big Data Analytics",
+      "school": "University of Central Florida",
+      "year": "2025",
+      "detail": "Dissertation: Large Language Models and Networks: Edge Proposal, Synthetic Corpora, and Adaptive Node Generation",
+      "link": [
+        "Read about the research",
+        "/research/"
+      ]
+    },
+    {
+      "degree": "B.S. in Statistics",
+      "school": "University of Central Florida",
+      "year": "2021",
+      "detail": "Minor in Mathematics. Burnett Honors College, GPA 3.911 / 4.000"
+    }
   ],
   "certifications": []
 }

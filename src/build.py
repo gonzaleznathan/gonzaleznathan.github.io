@@ -251,15 +251,19 @@ def current(href, path, top):
 
 # ---------- pages ----------
 
-def experience_rows(items, level=3):
+def experience_rows(jobs):
     rows = []
-    for item in items:
-        roles = "".join(
-            f"<li><h{level + 1}>{escape(r['title'])}, {escape(r['organization'])}</h{level + 1}><p>{escape(r['dates'])}</p>{bullets(r['details'])}</li>"
-            for r in item["roles"])
-        rows.append(f"<li><h{level}>{escape(item['area'])}</h{level}><div><p>{escape(item['summary'])}</p>{more_link(item)}"
-                    f"{f'<ul class=roles>{roles}</ul>' if roles else ''}</div></li>")
-    return f'<ul class="rows">{"".join(rows)}</ul>'
+    for job in jobs:
+        note = f"<p>{escape(job['note'])}</p>" if "note" in job else ""
+        rows.append(f"""<li id="{job['id']}"><div><h2>{escape(job['title'])}</h2><p>{escape(job['organization'])}</p><p class="small">{escape(job['dates'])}<br>{escape(job['location'])}</p>{note}</div>
+<div class="prose">{bullets(job['details'])}{more_link(job)}</div></li>""")
+    return f'<ul class="rows jobs">{"".join(rows)}</ul>'
+
+
+def experience_highlights(jobs):
+    return '<ul class="rows">' + "".join(
+        f"<li><h3>{escape(j['title'])}</h3><div><p class=\"employer\">{escape(j['organization'])}, {escape(j['dates'])}</p><p>{escape(j['highlight'])}</p></div></li>"
+        for j in jobs if "highlight" in j) + "</ul>"
 
 
 def expertise_rows(items):
@@ -310,13 +314,13 @@ def archive_page(p):
 
 
 def study(s, record):
-    extra = ""
+    extra = "<h3>Methods and evaluation</h3>" + bullets(s["methods"]) if s["methods"] else ""
     for f in s["figures"]:
         extra += f"<figure>{picture(f['file'], f['alt'])}<figcaption>{escape(f['caption'])}</figcaption></figure>"
     if s["results"]:
-        extra += "<h4>Results</h4>" + bullets(s["results"])
+        extra += "<h3>Results</h3>" + bullets(s["results"])
     return f"""<section class="section" id="{s['id']}"><div class="wrap"><div class="prose"><h2>{escape(s['name'])}</h2><p class="muted">{escape(s['question'])}</p>
-{paragraphs(s['body'])}<h3>How it works</h3>{flow(s['flow'])}<p class="flow-note">Simplified diagram based on the dissertation abstract. Methods and results are in the <a href="{record}">dissertation</a>.</p>{extra}</div></div></section>"""
+{paragraphs(s['body'])}<h3>How it works</h3>{flow(s['flow'])}<p class="flow-note">Simplified diagram based on the dissertation abstract. Full methods and results are in the <a href="{record}">dissertation</a>.</p>{extra}</div></div></section>"""
 
 
 def build():
@@ -329,7 +333,7 @@ def build():
     contact = f'<ul class="actions" style="margin-top:0">{"".join(button(n, h, i == 0) for i, (n, h) in enumerate(links))}</ul>'
 
     person = {"@context": "https://schema.org", "@type": "Person", "name": SITE["name"], "honorificSuffix": "Ph.D.",
-              "jobTitle": SITE["title"], "url": SITE["url"] + "/", "sameAs": [SITE["github"], SITE["linkedin"]],
+              "jobTitle": SITE["title"], "worksFor": {"@type": "Organization", "name": SITE["employer"]}, "url": SITE["url"] + "/", "sameAs": [SITE["github"], SITE["linkedin"]],
               "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Central Florida"},
               "knowsAbout": [e["area"] for e in expertise]}
     studies = "".join(f'<li><h3><a href="/research/#{s["id"]}">{escape(s["name"])}</a></h3><p>{escape(s["question"])}</p></li>'
@@ -340,7 +344,7 @@ def build():
 <p class="lede">{escape(SITE['intro'])}</p><ul class="actions">{button('View projects', '/projects/', True)}{''.join(button(n, h) for n, h in links)}</ul></div>
 <figure class="portrait">{picture(portrait, alt, True)}<figcaption>{SITE['motto']}</figcaption></figure></div>"""
          + section("Featured projects" if len(projects) > 1 else "Featured project", "".join(map(feature, projects)), ("All projects", "/projects/"))
-         + section("Professional experience", experience_rows([e for e in experience if e["highlight"]]), ("More on experience", "/experience/"))
+         + section("Professional experience", experience_highlights(experience), ("More on experience", "/experience/"))
          + section("Research", f'<ul class="rows">{studies}</ul>', ("Read about the research", "/research/"))
          + section("Technical expertise", expertise_rows(expertise))
          + section("Contact", contact), person)
@@ -351,9 +355,9 @@ def build():
          + section("Research interests", '<ul class="rows">' + "".join(f"<li><h3>{escape(a)}</h3><p>{escape(b)}</p></li>" for a, b in about["interests"]) + "</ul>")
          + section("Technical expertise", expertise_rows(expertise)))
 
-    page("/experience/", f"Experience | {SITE['name']}", "Experience in data science, enterprise AI, fleet and safety analytics, doctoral research and statistics instruction.",
-         head("Experience", f"Data science in practice, backed by doctoral research. You can also find me on [LinkedIn]({SITE['linkedin']}).")
-         + f'<div class="wrap" style="padding-bottom:var(--gap)">{experience_rows(experience, 2)}</div>')
+    page("/experience/", f"Experience | {SITE['name']}", "Data Scientist at Loyal Source, with experience in enterprise AI, fleet and safety analytics, doctoral research and statistics instruction.",
+         head("Experience", "Enterprise AI and data science in practice, backed by doctoral research and years of teaching statistics.")
+         + f'<div class="wrap" style="padding-bottom:var(--gap)">{experience_rows(experience)}</div>')
 
     page("/projects/", f"Projects | {SITE['name']}", "Featured AI and data science projects, plus an archive of academic work in statistics and machine learning.",
          head("Projects", "Working applications first, followed by the academic projects that came before them.")

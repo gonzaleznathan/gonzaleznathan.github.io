@@ -1,7 +1,82 @@
 [
-  {"area": "Data Science", "summary": "Statistical modeling, machine learning and analysis that turn data into decisions people can act on.", "highlight": true, "roles": []},
-  {"area": "Enterprise AI and automation", "summary": "Applying AI and automation to business workflows.", "highlight": true, "roles": []},
-  {"area": "Fleet and safety data analytics", "summary": "Analyzing fleet and safety data to support operational decisions.", "highlight": true, "roles": []},
-  {"area": "Doctoral research", "summary": "Ph.D. research at the University of Central Florida on large language models and networks: proposing edges from text, generating synthetic corpora, and adapting generated nodes to a community.", "link": ["Read about the research", "/research/"], "highlight": true, "roles": []},
-  {"area": "Statistics instruction", "summary": "Teaching statistical concepts and methods.", "highlight": false, "roles": []}
+  {
+    "id": "loyal-source",
+    "title": "Data Scientist",
+    "note": "Formerly AI Research Scientist",
+    "organization": "Loyal Source Government Services",
+    "location": "Orlando, FL",
+    "dates": "Aug 2025 – Present",
+    "highlight": "Enterprise AI applications, analytics and document workflows, plus AI training for groups of 75 to 125 people.",
+    "details": [
+      "Develop enterprise AI applications, analytics solutions and data-processing workflows that turn unstructured requests and operational records into usable information for business processes.",
+      "Designed an email-based scheduling intake system with structured date and time extraction, validation, enterprise system integration, human confirmation and exception handling.",
+      "Created a conversational knowledge agent grounded in SharePoint standard operating procedures, with source-supported answers and document retrieval.",
+      "Developed a high-volume document-processing and sensitive-information detection workflow for hundreds of thousands of documents, using OCR, automated analysis and human review.",
+      "Partner with analysts, technical teams, subject-matter experts and operational leaders to define requirements, evaluate solutions and support adoption.",
+      "Designed and delivered enterprise AI training to groups of 75 to 125 participants, covering practical applications, reliability, governance and human oversight."
+    ]
+  },
+  {
+    "id": "del-air",
+    "title": "Fleet & Safety Data Analyst",
+    "organization": "Del-Air Heating, Air Conditioning, Plumbing and Electrical",
+    "location": "Sanford, FL",
+    "dates": "Jul 2024 – May 2025",
+    "highlight": "Analysis of fleet costs, vehicle use and safety indicators, with the reporting tools to support decisions.",
+    "details": [
+      "Analyzed fleet maintenance costs, vehicle utilization, safety-related indicators and operational risk across business systems to identify trends, exceptions and cost drivers.",
+      "Developed repeatable Python and Excel workflows to integrate operational data, improve reporting consistency and reduce manual processing.",
+      "Built fleet tracking and reporting tools, including a Power Apps solution, to support driver and vehicle assignments, utilization reporting and management decisions."
+    ]
+  },
+  {
+    "id": "doctoral-research",
+    "title": "Doctoral Researcher",
+    "organization": "University of Central Florida",
+    "location": "Orlando, FL",
+    "dates": "Aug 2023 – Jul 2025",
+    "highlight": "Original research in LLM evaluation, network inference, synthetic data generation and optimization.",
+    "link": [
+      "Read about the research",
+      "/research/"
+    ],
+    "details": [
+      "Designed and executed original research in LLM evaluation, network inference, synthetic data generation and optimization.",
+      "Documented methods, benchmarks and findings in a doctoral dissertation."
+    ]
+  },
+  {
+    "id": "statistics-instruction",
+    "title": "Graduate Teaching Assistant & Statistics Instructor",
+    "organization": "University of Central Florida",
+    "location": "Orlando, FL",
+    "dates": "Aug 2021 – Jul 2024",
+    "highlight": "Taught statistics, probability and quantitative methods to students with varied technical backgrounds.",
+    "details": [
+      "Taught and supported statistics, probability and quantitative methods.",
+      "Developed lectures, demonstrations, assignments and assessments for students with varied technical backgrounds."
+    ]
+  },
+  {
+    "id": "academic-support-research",
+    "title": "Supplemental Instruction Research Assistant",
+    "organization": "Student Academic Resource Center, UCF",
+    "location": "Orlando, FL",
+    "dates": "Jun 2020 – Jul 2021",
+    "details": [
+      "Performed quantitative and qualitative analyses of academic support programs using SAS and Excel.",
+      "Collaborated with university leaders to frame research questions and interpret results."
+    ]
+  },
+  {
+    "id": "emf",
+    "title": "Data Analytics & Quality Intern",
+    "organization": "EMF, Inc.",
+    "location": "Merritt Island, FL",
+    "dates": "Apr 2019 – Jul 2019",
+    "details": [
+      "Evaluated quality-control inspection data to assess process efficiency and identify potential improvements.",
+      "Cleaned and prepared operational datasets, and produced tables and visualizations to communicate inspection findings."
+    ]
+  }
 ]
