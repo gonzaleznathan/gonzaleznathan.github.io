@@ -6,6 +6,7 @@ Credits:
 
 	Demo Images:
 		Unsplash (unsplash.com)
+		LLM Evaluation Lab image: Myles Bloomfield (unsplash.com/photos/p8JbzOUwdjg)
 
 	Icons:
 		Font Awesome (fontawesome.io)
