@@ -25,5 +25,5 @@
   },
   "limitations": ["Synthetic templates are narrow, so doing well here does not mean doing well on real work.", "72 cases can show large differences, not small ones.", "The interval covers the choice of cases, not different prompts, model versions or computers."],
   "future": ["Harder JSON and arithmetic cases to sharpen the borderline result.", "Cases drawn from openly licensed real text.", "A test of how much results change with prompt wording."],
-  "note": "An independent portfolio project built with AI assistance, not a production service."
+  "note": "An independent portfolio project, not a production service."
 }
