@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Movie Recommendation System | Nathan Gonzalez</title>
+<meta name="description" content="Two recommender models compared on 100,000 movie ratings, with SVD giving the lower error.">
+<link rel="canonical" href="https://gonzaleznathan.github.io/projects/movie-recommendation/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nathan Gonzalez, Ph.D.">
+<meta property="og:title" content="Movie Recommendation System | Nathan Gonzalez">
+<meta property="og:description" content="Two recommender models compared on 100,000 movie ratings, with SVD giving the lower error.">
+<meta property="og:url" content="https://gonzaleznathan.github.io/projects/movie-recommendation/">
+<meta property="og:image" content="https://gonzaleznathan.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nathan Gonzalez, Ph.D., Data Scientist">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0C1017">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="/assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/">Nathan Gonzalez</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><ul class="nav"><li><a href="/">Home</a></li><li><a href="/about/">About</a></li><li><a href="/experience/">Experience</a></li><li><a href="/projects/" aria-current="true">Projects</a></li><li><a href="/research/">Research</a></li><li><a href="/education/">Education</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+</div></header>
+<main id="main"><div class="wrap page-head"><a class="crumb" href="/projects/#archive">&larr; Academic Project Archive</a><h1>Movie Recommendation System</h1><p>Two recommender models compared on 100,000 movie ratings, with SVD giving the lower error.</p></div><div class="wrap" style="padding-bottom:var(--gap)">
+<img class="banner" src="/assets/img/movies.webp" width="740" height="434" alt="Collage of film posters" fetchpriority="high">
+<div class="prose"><h2>Project Overview</h2><p>This project aims to build a movie recommendation system using Python. The goal is to analyze user ratings on movies and utilize recommendation system models to provide the best possible movie suggestions. The project compares two methods, KNN and SVD, to determine which produces the best model for movie recommendations.</p><h2>Motivation</h2><p>Recommendation systems are valuable tools in the entertainment industry, enabling companies to enhance customer experiences by providing personalized movie suggestions. This project combines my interest in data analytics and movies to develop a robust recommendation system.</p><h2>Methodology</h2><h3>Data Collection</h3><p>The dataset contains 100,000 ratings on a scale of 1 to 5 for 1,682 movies, rated by 943 users. The dataset was pre-split into training and testing sets.</p><h3>Building the Models</h3><ol><li><strong>KNN (K-Nearest Neighbors):</strong> This item-based collaborative filtering method clusters data points based on item similarity to make recommendations.</li><li><strong>SVD (Singular Value Decomposition):</strong> This method decomposes the user-movie rating matrix to infer missing ratings and provide recommendations.</li></ol><h3>Model Evaluation</h3><p>The models were evaluated using RMSE (Root Mean Squared Error) to measure prediction accuracy.</p><h2>Results</h2><h3>KNN Model</h3><ul><li><strong>RMSE:</strong> 0.9889</li><li>The KNN model predicted ratings of 3 and 4 most frequently, with a lower accuracy in predicting ratings 1, 2, and 5.</li></ul><h3>SVD Model</h3><ul><li><strong>RMSE:</strong> 0.9518</li><li>The SVD model also predicted ratings of 3 and 4 most frequently but showed a higher overall accuracy compared to the KNN model.</li></ul><h2>Key Findings</h2><ul><li><strong>Model Performance:</strong> The SVD model outperformed the KNN model in terms of RMSE and accuracy.</li><li><strong>Rating Predictions:</strong> Both models were more accurate in predicting ratings 3 and 4.</li><li><strong>Recommended Movies:</strong> The recommended movies varied between the two models, indicating that each model has its strengths in identifying user preferences.</li></ul><h2>Conclusions</h2><p>The project demonstrates that while both KNN and SVD models can be used to build movie recommendation systems, the SVD model performs slightly better in terms of accuracy. This finding highlights the importance of model selection in developing effective recommendation systems.</p><ul class="actions"><li><a class="button" href="https://github.com/gonzaleznathan/Portfolio/tree/main/Movie%20Recommendation%20System">View the code</a></li></ul></div></div></main>
+<footer class="site-footer"><div class="wrap"><p>&copy; 2026 Nathan Gonzalez</p><ul><li><a href="https://www.linkedin.com/in/gonzaleznathan/">LinkedIn</a></li><li><a href="https://github.com/gonzaleznathan">GitHub</a></li></ul></div></footer>
+</body>
+</html>

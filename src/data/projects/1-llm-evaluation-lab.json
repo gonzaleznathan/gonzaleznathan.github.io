@@ -1,0 +1,29 @@
+{
+  "status": "published",
+  "slug": "llm-evaluation-lab",
+  "title": "LLM Evaluation Lab",
+  "summary": "An app that asks language models the same questions with known answers, scores every reply, and shows how certain the difference between them is.",
+  "image": {"file": "llm-evaluation-lab", "alt": "A small ball and a large ball weighed against each other on a balance beam", "credit": ["Myles Bloomfield", "https://unsplash.com/photos/balance-scale-with-spheres-on-marble-p8JbzOUwdjg"]},
+  "repo": "https://github.com/gonzaleznathan/llm-evaluation-lab",
+  "demo": "https://nathan-llm-evaluation-lab.streamlit.app",
+  "description": ["\"Which model is better?\" is often answered with a single average, which hides failed requests, small samples and chance. This project measures the difference on identical questions and shows its uncertainty.", "Visitors can explore a saved benchmark of two real models, read every wrong answer, or run a clearly labeled simulated comparison in the browser."],
+  "screenshots": [
+    {"file": "lab-compare", "alt": "Compare screen with a table of accuracy, valid JSON, latency and cost for two Qwen models", "caption": "Compare: the finding is stated in plain English, with its uncertainty."},
+    {"file": "lab-failures", "alt": "Failure explorer listing wrong answers with the expected value and the model's reply", "caption": "Failure explorer: every wrong answer, with what was expected and why it failed."},
+    {"file": "lab-overview", "alt": "Overview screen showing the saved benchmark, 72.2 percent against 81.9 percent", "caption": "Overview: the saved benchmark opens first."}
+  ],
+  "architecture": {
+    "flow": ["Validated, hashed dataset", "Budget check before every call", "Offline or Ollama model adapter", "Pure scoring functions", "SQLite, statistics and reports"],
+    "text": ["Settings are saved before the first request, and each outcome is stored as it arrives, so a stopped run still shows exactly what happened. Model replies are treated as data and never executed."]
+  },
+  "technologies": ["Python", "Streamlit", "Pydantic", "pandas", "NumPy", "Plotly", "SQLite", "Ollama", "pytest", "GitHub Actions"],
+  "methodology": ["**Known answers.** 72 synthetic cases cover arithmetic, classification and JSON extraction. Each answer comes from the record or rule that produced the question, so no model grades itself.", "**Paired design.** Both models answer the same cases, which removes the effect of some questions being harder than others.", "**Honest uncertainty.** A 95% paired bootstrap interval is reported beside McNemar's exact test.", "**Failures count.** Timeouts and errors stay visible and lower the all-attempt success rate."],
+  "evaluation": {
+    "text": ["Two open models ran locally on an Apple M1 Pro on 23 December 2026, one trial each at temperature 0."],
+    "table": [["", "qwen2.5:1.5b", "qwen2.5:7b"], ["Correct", "52 / 72", "59 / 72"], ["Accuracy", "72.2%", "81.9%"], ["Classification (24)", "70.8%", "83.3%"], ["JSON extraction (24)", "100.0%", "95.8%"], ["Numeric questions (24)", "45.8%", "66.7%"], ["Median reply", "136 ms", "497 ms"]],
+    "interval": {"caption": "The larger model scored 9.7 points higher", "low": 1.4, "mid": 9.7, "high": 18.1, "min": -5, "max": 25, "ticks": [0, 10, 20], "note": "Percentage-point difference with its 95% interval. McNemar's exact test gives p = 0.065, so the evidence is borderline."}
+  },
+  "limitations": ["Synthetic templates are narrow, so doing well here does not mean doing well on real work.", "72 cases can show large differences, not small ones.", "The interval covers the choice of cases, not different prompts, model versions or computers."],
+  "future": ["Harder JSON and arithmetic cases to sharpen the borderline result.", "Cases drawn from openly licensed real text.", "A test of how much results change with prompt wording."],
+  "note": "An independent portfolio project built with AI assistance, not a production service."
+}

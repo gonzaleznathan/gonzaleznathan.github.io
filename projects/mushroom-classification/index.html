@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mushroom Species Classification | Nathan Gonzalez</title>
+<meta name="description" content="Nearest-neighbor classifiers that label 8,124 mushroom samples as edible or poisonous.">
+<link rel="canonical" href="https://gonzaleznathan.github.io/projects/mushroom-classification/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nathan Gonzalez, Ph.D.">
+<meta property="og:title" content="Mushroom Species Classification | Nathan Gonzalez">
+<meta property="og:description" content="Nearest-neighbor classifiers that label 8,124 mushroom samples as edible or poisonous.">
+<meta property="og:url" content="https://gonzaleznathan.github.io/projects/mushroom-classification/">
+<meta property="og:image" content="https://gonzaleznathan.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nathan Gonzalez, Ph.D., Data Scientist">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0C1017">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="/assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/">Nathan Gonzalez</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><ul class="nav"><li><a href="/">Home</a></li><li><a href="/about/">About</a></li><li><a href="/experience/">Experience</a></li><li><a href="/projects/" aria-current="true">Projects</a></li><li><a href="/research/">Research</a></li><li><a href="/education/">Education</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+</div></header>
+<main id="main"><div class="wrap page-head"><a class="crumb" href="/projects/#archive">&larr; Academic Project Archive</a><h1>Mushroom Species Classification</h1><p>Nearest-neighbor classifiers that label 8,124 mushroom samples as edible or poisonous.</p></div><div class="wrap" style="padding-bottom:var(--gap)">
+<img class="banner" src="/assets/img/mushroom.webp" width="740" height="434" alt="Assorted wild mushrooms laid out on white" fetchpriority="high">
+<div class="prose"><h2>Project Overview</h2><p>This project utilizes k-Nearest Neighbors (kNN) to classify mushroom species. By applying kNN to the mushroom dataset, the project aims to explore patterns and relationships, distinguishing between edible and poisonous mushrooms—a classic example of a classification task in machine learning.</p><h2>Motivation</h2><p>Classification methods, such as kNN, are powerful tools for uncovering hidden relationships and organizing information in large datasets. This project aims to demonstrate the utility of kNN in classifying mushroom species, which has practical applications in fields like mycology and food safety.</p><h2>Methodology</h2><h3>Data Collection and Preparation</h3><p>The dataset consists of descriptions of 23 species of gilled mushrooms from the Agaricus and Lepiota families, with 8,124 observations of 22 features, including cap shape, cap color, and odor. The target variable is whether the mushroom is poisonous or edible. The data was split into training (80%) and testing (20%) sets, and all categorical variables were encoded using the LabelEncoder() function in Python.</p><h3>Building the Models</h3><ol><li><strong>kNN Classifier:</strong> Built using the KNeighborsClassifier() function in Python, tested with different distance metrics (Euclidean, Manhattan, Cosine) and varying numbers of neighbors.</li><li><strong>Distance Metrics:</strong> Euclidean, Manhattan, and Cosine distance metrics were used to calculate the nearest neighbors.</li><li><strong>Evaluation of k:</strong> Different values of k were evaluated to determine the optimal number of neighbors for the classifier.</li></ol><h3>Confusion Matrices</h3><p>Confusion matrices were used to evaluate the accuracy of each kNN model, providing insights into true positives, true negatives, false positives, and false negatives.</p><h2>Results</h2><h3>Euclidean Distance kNN</h3><ul><li><strong>Accuracy:</strong> 99.88%</li><li><strong>Observations:</strong> The Euclidean kNN model resulted in two false negatives (edible mushrooms classified as poisonous).</li></ul><h3>Manhattan Distance kNN</h3><ul><li><strong>Accuracy:</strong> 100%</li><li><strong>Observations:</strong> The Manhattan kNN model had no false positives or negatives, achieving perfect classification.</li></ul><h3>Cosine Distance kNN</h3><ul><li><strong>Accuracy:</strong> 99.88%</li><li><strong>Observations:</strong> Similar to the Euclidean kNN, the Cosine kNN model resulted in two false negatives.</li></ul><h2>Key Findings</h2><ul><li><strong>Best Distance Metric:</strong> The Manhattan distance metric proved to be the most accurate for the kNN classifier.</li><li><strong>Optimal Number of Neighbors:</strong> Choosing k=3 avoided overfitting and provided general and comparable results.</li><li><strong>Comparison with SVM:</strong> The kNN classifiers outperformed the SVM model, with the Manhattan kNN achieving the highest accuracy.</li></ul><h2>Conclusions</h2><p>The kNN classifier, especially with the Manhattan distance metric, is highly effective in classifying mushroom species. Future research could explore the use of Principal Component Analysis (PCA) to reduce dimensionality and potentially improve the performance of kNN classifiers on this dataset.</p><ul class="actions"><li><a class="button" href="https://github.com/gonzaleznathan/Portfolio/tree/main/Mushroom%20Clustering">View the code</a></li></ul></div></div></main>
+<footer class="site-footer"><div class="wrap"><p>&copy; 2026 Nathan Gonzalez</p><ul><li><a href="https://www.linkedin.com/in/gonzaleznathan/">LinkedIn</a></li><li><a href="https://github.com/gonzaleznathan">GitHub</a></li></ul></div></footer>
+</body>
+</html>

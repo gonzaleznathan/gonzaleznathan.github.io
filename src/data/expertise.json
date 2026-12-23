@@ -1,0 +1,10 @@
+[
+  {"area": "Artificial intelligence and large language models", "skills": "Model evaluation and benchmarking, instruction-tuned models, prompt design, running open models locally with Ollama", "seen_in": ["LLM Evaluation Lab", "/projects/llm-evaluation-lab/"]},
+  {"area": "Agentic AI and automation", "skills": "Generate-and-evaluate loops, prompt-space search, independent LLM evaluators", "seen_in": ["Adaptive node generation", "/research/#adaptive-node-generation"]},
+  {"area": "Natural language processing", "skills": "Relationship detection from text, synthetic grammars, entropy and cross-entropy analysis", "seen_in": ["Synthetic language generation", "/research/#synthetic-language-generation"]},
+  {"area": "Speech and audio processing", "skills": "Emotion recognition from recorded speech with PCA and kernel PCA, in Julia", "seen_in": ["Emotion Detection", "/projects/emotion-detection/"]},
+  {"area": "Machine learning", "skills": "Classification, collaborative filtering, matrix factorization, dimensionality reduction", "seen_in": ["Movie Recommendation System", "/projects/movie-recommendation/"]},
+  {"area": "Statistical modeling", "skills": "Linear and logistic regression, model selection, multiple imputation, bootstrap intervals, paired tests", "seen_in": ["COVID-19 Transportation Analysis", "/projects/covid-19-transportation/"]},
+  {"area": "Data engineering and analytics", "skills": "Python, R, Julia, pandas, NumPy, SQLite, Streamlit, Plotly, automated testing with GitHub Actions", "seen_in": ["LLM Evaluation Lab", "/projects/llm-evaluation-lab/"]},
+  {"area": "Network science", "skills": "Edge prediction, graph reconstruction, and social, thematic and citation networks", "seen_in": ["Network edge prediction", "/research/#network-edge-prediction"]}
+]

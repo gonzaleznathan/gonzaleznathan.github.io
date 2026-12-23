@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COVID-19 Transportation Data Analysis | Nathan Gonzalez</title>
+<meta name="description" content="Regression models relating travel distance patterns to COVID-19 case and fatality rates.">
+<link rel="canonical" href="https://gonzaleznathan.github.io/projects/covid-19-transportation/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nathan Gonzalez, Ph.D.">
+<meta property="og:title" content="COVID-19 Transportation Data Analysis | Nathan Gonzalez">
+<meta property="og:description" content="Regression models relating travel distance patterns to COVID-19 case and fatality rates.">
+<meta property="og:url" content="https://gonzaleznathan.github.io/projects/covid-19-transportation/">
+<meta property="og:image" content="https://gonzaleznathan.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nathan Gonzalez, Ph.D., Data Scientist">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0C1017">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="/assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/">Nathan Gonzalez</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><ul class="nav"><li><a href="/">Home</a></li><li><a href="/about/">About</a></li><li><a href="/experience/">Experience</a></li><li><a href="/projects/" aria-current="true">Projects</a></li><li><a href="/research/">Research</a></li><li><a href="/education/">Education</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+</div></header>
+<main id="main"><div class="wrap page-head"><a class="crumb" href="/projects/#archive">&larr; Academic Project Archive</a><h1>COVID-19 Transportation Data Analysis</h1><p>Regression models relating travel distance patterns to COVID-19 case and fatality rates.</p></div><div class="wrap" style="padding-bottom:var(--gap)">
+<img class="banner" src="/assets/img/covid.webp" width="740" height="434" alt="Illustration of a coronavirus particle" fetchpriority="high">
+<div class="prose"><h2>Project Overview</h2><p>This project investigates the relationship between COVID-19 statistics and transportation data through multiple linear and logistic regression analyses. The aim is to identify significant predictors and patterns that can help understand the spread and impact of COVID-19 in relation to transportation behaviors.</p><h2>Motivation</h2><p>Understanding how transportation patterns influence the spread of COVID-19 is crucial for public health planning and policy-making. This project seeks to provide insights into the variables that significantly affect COVID-19 confirmed cases and fatality rates, which can guide interventions to mitigate the spread of the virus.</p><h2>Methodology</h2><h3>Data Collection and Preparation</h3><ul><li><strong>Trips By Distance Data:</strong> Data was sourced from the Bureau of Transportation Statistics, covering various trip distance categories.</li><li><strong>COVID-19 Data:</strong> Data was sourced from the CSSEGISandDATA repository on GitHub, containing confirmed cases and fatality statistics.</li></ul><h3>Statistical Methods</h3><ol><li><strong>COVID-19 Statistics Calculation:</strong> Calculated confirmed and fatality rates.</li><li><strong>Group Sorting &amp; Analysis:</strong> Grouped data into high, medium, and low confirmed and fatality groups based on quantiles.</li><li><strong>Regression Models:</strong> Applied logistic and multiple linear regression models to identify significant predictors.</li><li><strong>Model Reduction:</strong> Used <code>vif()</code> and <code>stepAIC()</code> functions to reduce multicollinearity and select the best models.</li></ol><h3>Evaluation</h3><p>The performance of the models was evaluated using AIC values and VIF to ensure the models were both strong and free of multicollinearity.</p><h2>Results</h2><h3>Logistic Regression</h3><ul><li><strong>High Confirmed Group:</strong> Significant predictors were Trips7 and Trips8, with an AIC of 47.343.</li><li><strong>Medium Confirmed Group:</strong> No adequately performing model found.</li><li><strong>Low Confirmed Group:</strong> Significant predictors were Trips8 and the interaction between Trips4 &amp; Trips8, with an AIC of 38.382.</li></ul><h3>Multiple Linear Regression</h3><ul><li><strong>High Confirmed Group:</strong> No adequately performing model found.</li><li><strong>Medium Confirmed Group:</strong> Significant predictors were Trips1, Trips3, Trips4, Trips6, and Trips10, with an R-squared value of 0.71.</li><li><strong>Low Confirmed Group:</strong> Significant predictors were Trips1, Trips2, Trips3, Trips4, and Trips5, with an R-squared value of 0.69.</li></ul><h3>Logistic Regression of Fatality Groups</h3><ul><li><strong>High Fatality Group:</strong> Significant predictors were Trips6 and Trips8, with an AIC of 50.681.</li><li><strong>Medium Fatality Group:</strong> No adequately performing model found.</li><li><strong>Low Fatality Group:</strong> Significant predictors were Trips3 and Confirmed Rate, with an AIC of 50.263.</li></ul><h3>Multiple Linear Regression of Fatality Groups</h3><ul><li><strong>High Fatality Group:</strong> Significant predictors were Trips2, Trips3, Trips7, Trips9, and Trips10, with an R-squared value of 0.92.</li><li><strong>Medium Fatality Group:</strong> No adequately performing model found.</li><li><strong>Low Fatality Group:</strong> No adequately performing model found.</li></ul><h2>Key Findings</h2><ul><li><strong>Multicollinearity:</strong> Many models exhibited high multicollinearity, indicating the need for further refinement.</li><li><strong>Significant Variables:</strong> Trips3, Trips4, and Trips8 were frequently significant predictors across multiple models.</li><li><strong>Group Differences:</strong> High and low confirmed and fatality groups produced more significant models compared to medium groups.</li></ul><h2>Conclusions</h2><p>This project demonstrates the complexity of modeling COVID-19 statistics with transportation data due to multicollinearity. While significant predictors were identified, further work is needed to refine the models and reduce collinearity. These findings can inform public health strategies and transportation policies to better manage the spread of COVID-19.</p><ul class="actions"><li><a class="button" href="https://github.com/gonzaleznathan/Portfolio/tree/main/COVID-19%20Transportation%20Analysis">View the code</a></li></ul></div></div></main>
+<footer class="site-footer"><div class="wrap"><p>&copy; 2026 Nathan Gonzalez</p><ul><li><a href="https://www.linkedin.com/in/gonzaleznathan/">LinkedIn</a></li><li><a href="https://github.com/gonzaleznathan">GitHub</a></li></ul></div></footer>
+</body>
+</html>

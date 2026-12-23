@@ -1,0 +1,7 @@
+[
+  {"area": "Data Science", "summary": "Statistical modeling, machine learning and analysis that turn data into decisions people can act on.", "highlight": true, "roles": []},
+  {"area": "Enterprise AI and automation", "summary": "Applying AI and automation to business workflows.", "highlight": true, "roles": []},
+  {"area": "Fleet and safety data analytics", "summary": "Analyzing fleet and safety data to support operational decisions.", "highlight": true, "roles": []},
+  {"area": "Doctoral research", "summary": "Ph.D. research at the University of Central Florida on large language models and networks: proposing edges from text, generating synthetic corpora, and adapting generated nodes to a community.", "link": ["Read about the research", "/research/"], "highlight": true, "roles": []},
+  {"area": "Statistics instruction", "summary": "Teaching statistical concepts and methods.", "highlight": false, "roles": []}
+]

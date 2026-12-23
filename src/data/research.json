@@ -1,0 +1,32 @@
+{
+  "title": "Large Language Models and Networks: Edge Proposal, Synthetic Corpora, and Adaptive Node Generation",
+  "record": "https://stars.library.ucf.edu/etd2024/300",
+  "facts": [["Degree", "Ph.D., University of Central Florida"], ["Defended", "June 2025"], ["Committee chair", "Alexander Mantzaris"], ["Department", "Statistics & Data Science, College of Sciences"]],
+  "studies": [
+    {
+      "id": "network-edge-prediction",
+      "name": "LLM-Based Network Edge Prediction",
+      "question": "Can a language model work out who or what is connected, from text alone?",
+      "body": ["Instruction-tuned language models are treated as detectors of latent relationships. Given text describing two entities, the model is prompted to hypothesize whether a link exists between them.", "The proposed links are then assembled into edge sets that reconstruct social, thematic and citation graphs, showing how attention distributions encode cues about network structure."],
+      "flow": ["Text describing entities", "LLM prompted to propose links", "Predicted edge set", "Compared with the real network"],
+      "figures": [], "results": []
+    },
+    {
+      "id": "synthetic-language-generation",
+      "name": "Synthetic Language Generation",
+      "question": "How do you test a language model when real text is too messy to measure exactly?",
+      "body": ["Real-world corpora are noisy, which makes these abilities hard to benchmark. This work introduces a suite of synthetic grammar generators spanning Markov, tree and graph formalisms.", "Because the entropy and cross-entropy of the resulting corpora can be worked out analytically, they expose failure modes and scaling laws that organic text hides, and offer a reproducible way to probe biases introduced by the transformer mechanism itself."],
+      "flow": ["Markov, tree or graph grammar", "Generated corpus", "Known entropy and cross-entropy", "Model behavior measured against it"],
+      "figures": [], "results": []
+    },
+    {
+      "id": "adaptive-node-generation",
+      "name": "Adaptive Node Generation",
+      "question": "Can generated text be tuned until it belongs in a particular community?",
+      "body": ["A candidate bio is rewritten again and again through mutations in prompt space. After each rewrite, an independent LLM evaluator assesses it, and the search continues until the bio's predicted connectivity with a target community is maximized.", "The approach shows that a node's text can be optimized in place, blurring the boundary between creating content and embedding it in a network."],
+      "flow": ["Candidate bio", "Prompt mutation rewrites it", "Independent LLM evaluator scores it", "Repeat until connectivity peaks"],
+      "figures": [], "results": []
+    }
+  ],
+  "publications": []
+}

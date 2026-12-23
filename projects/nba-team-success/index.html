@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NBA Team Success | Nathan Gonzalez</title>
+<meta name="description" content="Logistic regression on ten NBA seasons to identify which teams are true title contenders.">
+<link rel="canonical" href="https://gonzaleznathan.github.io/projects/nba-team-success/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nathan Gonzalez, Ph.D.">
+<meta property="og:title" content="NBA Team Success | Nathan Gonzalez">
+<meta property="og:description" content="Logistic regression on ten NBA seasons to identify which teams are true title contenders.">
+<meta property="og:url" content="https://gonzaleznathan.github.io/projects/nba-team-success/">
+<meta property="og:image" content="https://gonzaleznathan.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nathan Gonzalez, Ph.D., Data Scientist">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0C1017">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="/assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/">Nathan Gonzalez</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><ul class="nav"><li><a href="/">Home</a></li><li><a href="/about/">About</a></li><li><a href="/experience/">Experience</a></li><li><a href="/projects/" aria-current="true">Projects</a></li><li><a href="/research/">Research</a></li><li><a href="/education/">Education</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+</div></header>
+<main id="main"><div class="wrap page-head"><a class="crumb" href="/projects/#archive">&larr; Academic Project Archive</a><h1>NBA Team Success</h1><p>Logistic regression on ten NBA seasons to identify which teams are true title contenders.</p></div><div class="wrap" style="padding-bottom:var(--gap)">
+<img class="banner" src="/assets/img/nba.webp" width="740" height="434" alt="Packed basketball arena during a pre-game show" fetchpriority="high">
+<div class="prose"><h2>Project Overview</h2><p>This project aims to model the on-court success of NBA teams using advanced statistical methods. By leveraging logistic regression and various analytical techniques, I predict the likelihood of NBA teams finishing the season as genuine contenders for the NBA championship. This project underscores the increasing reliance on quantitative analysis in sports, particularly within the NBA, where statistics play a pivotal role in strategic decision-making.</p><h2>Motivation</h2><p>As an avid follower of the NBA, I have always been intrigued by the dynamics of the playoffs, where teams often defy expectations. This project merges my interests in basketball and data analytics to develop a predictive model that identifies true championship contenders. Understanding these factors can significantly impact team strategies and expectations.</p><h2>Methodology</h2><h3>Data Collection</h3><p>The dataset was sourced from the NBA official website, covering the last 10 NBA regular seasons with 300 observations across 35 predictor variables. The primary variable of interest, the target variable, was created by classifying teams with a top-8 win percentage as true contenders. This top-8 win percentage is very intuitive as 76 out of the 77 NBA Championships have been clinched by teams ranking within the top-8 in league-wide win percentage.</p><h3>Logistic Regression</h3><p>I employed logistic regression in R to predict the top-8 variable. The modeling process involved using stepAIC() and vif() functions to refine the model by reducing multicollinearity and selecting the most significant predictors.</p><h3>Model Refinement</h3><ol><li><strong>Initial Model:</strong> Included all predictor variables, resulting in high multicollinearity.</li><li><strong>Stepwise Selection:</strong> Reduced to a model with 13 predictor variables.</li><li><strong>Final Model:</strong> Further refined to include only two significant predictors - "Plus/Minus" and "OREB %."</li></ol><h2>Results</h2><p>The final model, with an AIC of 110.423, effectively predicts true contenders with a high degree of accuracy. It highlights the importance of point differentials and offensive rebound percentages in determining team success.</p><h3>Key Findings</h3><ul><li><strong>Plus/Minus:</strong> Positively correlates with championship potential.</li><li><strong>OREB %:</strong> Negatively correlates, indicating potential defensive vulnerabilities.</li></ul><h2>Conclusions</h2><p>The project successfully demonstrates that logistic regression can model the likelihood of NBA teams being true contenders based on historical win percentages. The final model's simplicity, featuring just two predictors, underscores the value of focused statistical analysis in sports analytics.</p><ul class="actions"><li><a class="button" href="https://github.com/gonzaleznathan/Portfolio/tree/main/NBA%20Team%20Success">View the code</a></li></ul></div></div></main>
+<footer class="site-footer"><div class="wrap"><p>&copy; 2026 Nathan Gonzalez</p><ul><li><a href="https://www.linkedin.com/in/gonzaleznathan/">LinkedIn</a></li><li><a href="https://github.com/gonzaleznathan">GitHub</a></li></ul></div></footer>
+</body>
+</html>

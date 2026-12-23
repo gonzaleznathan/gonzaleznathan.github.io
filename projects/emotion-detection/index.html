@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emotion Detection | Nathan Gonzalez</title>
+<meta name="description" content="Recognizing emotion in 7,442 voice recordings, and finding where PCA falls short.">
+<link rel="canonical" href="https://gonzaleznathan.github.io/projects/emotion-detection/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nathan Gonzalez, Ph.D.">
+<meta property="og:title" content="Emotion Detection | Nathan Gonzalez">
+<meta property="og:description" content="Recognizing emotion in 7,442 voice recordings, and finding where PCA falls short.">
+<meta property="og:url" content="https://gonzaleznathan.github.io/projects/emotion-detection/">
+<meta property="og:image" content="https://gonzaleznathan.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nathan Gonzalez, Ph.D., Data Scientist">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0C1017">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="/assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/">Nathan Gonzalez</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><ul class="nav"><li><a href="/">Home</a></li><li><a href="/about/">About</a></li><li><a href="/experience/">Experience</a></li><li><a href="/projects/" aria-current="true">Projects</a></li><li><a href="/research/">Research</a></li><li><a href="/education/">Education</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+</div></header>
+<main id="main"><div class="wrap page-head"><a class="crumb" href="/projects/#archive">&larr; Academic Project Archive</a><h1>Emotion Detection</h1><p>Recognizing emotion in 7,442 voice recordings, and finding where PCA falls short.</p></div><div class="wrap" style="padding-bottom:var(--gap)">
+<img class="banner" src="/assets/img/emotion.webp" width="740" height="434" alt="Row of toy heads with different expressions" fetchpriority="high">
+<div class="prose"><h2>Project Overview</h2><p>This project focuses on recognizing human emotions from speech using a Principal Component Analysis (PCA) classifier. The aim is to classify the emotion of speech signals accurately by leveraging PCA, which is widely used for pattern recognition problems.</p><h2>Motivation</h2><p>Human speech is a crucial medium for emotional expression, and accurately classifying emotions through speech can enhance various applications in technology and communication. This project explores the strengths and limitations of PCA in recognizing emotions from speech data.</p><h2>Methodology</h2><h3>Data Collection and Preparation</h3><p>The project uses the CREMA-D dataset, which includes 7,442 voice recordings from 91 actors of different ages, sexes, races, and ethnicities. The data was processed and analyzed using the Julia programming language.</p><h3>Building the Models</h3><ol><li><strong>PCA Classifier:</strong><ul><li>Calculated the covariance matrix of the training data.</li><li>Found and sorted the eigenvalues to compute the projection matrix.</li><li>Created the projection matrix using the top two eigenvectors.</li><li>Generated projections and built a decision tree using the NearestNeighbors package.</li></ul></li><li><strong>Kernel PCA (KPCA):</strong><ul><li>Applied three kernels (cosine distance, Chebyshev distance, Jaccard distance) to the PCA method.</li></ul></li><li><strong>Reduced Models:</strong><ul><li>Created models with only two emotions as classes to understand relationships and differences better.</li></ul></li></ol><h3>Evaluation</h3><p>The performance of the models was evaluated using accuracy metrics and confusion matrices.</p><h2>Results</h2><h3>Basic PCA</h3><ul><li><strong>Accuracy:</strong> 37.31% (kNN = 25)</li><li><strong>Observations:</strong> Basic PCA struggled with classifying emotions, performing better for anger, neutral, and sad emotions, while poorly recognizing disgust and fear.</li></ul><h3>Applying Kernels (KPCA)</h3><ul><li><strong>Cosine Distance KPCA:</strong> 23.58% (kNN = 25)</li><li><strong>Chebyshev Distance KPCA:</strong> 31.94% (kNN = 25)</li><li><strong>Jaccard Distance KPCA:</strong> 39.10% (kNN = 25)</li></ul><h3>Reduced Models</h3><p>To further investigate the classification abilities of PCA, reduced emotion models were proposed. These models focused on pairs of emotions to understand the relationships better. The accuracies for each pair are listed below:</p><div class="table" tabindex="0" role="region" aria-label="Table, scrolls sideways if wide"><table><thead><tr><th scope="col">Pair of Emotions</th><th scope="col">Accuracy (kNN = 25)</th></tr></thead><tbody><tr><td>Anger, Sad</td><td>92.06%</td></tr><tr><td>Happy, Sad</td><td>84.75%</td></tr><tr><td>Sad, Neutral</td><td>83.02%</td></tr><tr><td>Anger, Neutral</td><td>80.68%</td></tr><tr><td>Anger, Disgust</td><td>76.19%</td></tr><tr><td>Happy, Fear</td><td>68.75%</td></tr><tr><td>Fear, Neutral</td><td>68.42%</td></tr><tr><td>Anger, Fear</td><td>67.16%</td></tr><tr><td>Happy, Anger</td><td>65.76%</td></tr><tr><td>Fear, Sad</td><td>63.89%</td></tr><tr><td>Disgust, Neutral</td><td>62.26%</td></tr><tr><td>Happy, Disgust</td><td>62.12%</td></tr><tr><td>Sad, Disgust</td><td>61.76%</td></tr><tr><td>Happy, Neutral</td><td>60.71%</td></tr><tr><td>Fear, Disgust</td><td>50.12%</td></tr></tbody></table></div><h2>Key Findings</h2><ul><li><strong>PCA Limitations:</strong> Basic PCA was insufficient for accurate emotion classification.</li><li><strong>KPCA Improvement:</strong> The Jaccard distance kernel marginally improved classification accuracy.</li><li><strong>Emotion Relationships:</strong> Reduced models highlighted how PCA perceives relationships between different emotions.</li></ul><h2>Conclusions</h2><p>PCA alone may not be sufficient for building an accurate emotion classifier from speech. Introducing kernels improved the model marginally, but significant gains were seen with reduced emotion models. Future advancements could explore integrating PCA with additional machine learning layers to account for demographic differences before emotion classification.</p><ul class="actions"><li><a class="button" href="https://github.com/gonzaleznathan/Portfolio/tree/main/Emotion%20Detection">View the code</a></li></ul></div></div></main>
+<footer class="site-footer"><div class="wrap"><p>&copy; 2026 Nathan Gonzalez</p><ul><li><a href="https://www.linkedin.com/in/gonzaleznathan/">LinkedIn</a></li><li><a href="https://github.com/gonzaleznathan">GitHub</a></li></ul></div></footer>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Evaluation Lab | Nathan Gonzalez</title>
+<meta name="description" content="An app that asks language models the same questions with known answers, scores every reply, and shows how certain the difference between them is.">
+<link rel="canonical" href="https://gonzaleznathan.github.io/projects/llm-evaluation-lab/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nathan Gonzalez, Ph.D.">
+<meta property="og:title" content="LLM Evaluation Lab | Nathan Gonzalez">
+<meta property="og:description" content="An app that asks language models the same questions with known answers, scores every reply, and shows how certain the difference between them is.">
+<meta property="og:url" content="https://gonzaleznathan.github.io/projects/llm-evaluation-lab/">
+<meta property="og:image" content="https://gonzaleznathan.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nathan Gonzalez, Ph.D., Data Scientist">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0C1017">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="/assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/">Nathan Gonzalez</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><ul class="nav"><li><a href="/">Home</a></li><li><a href="/about/">About</a></li><li><a href="/experience/">Experience</a></li><li><a href="/projects/" aria-current="true">Projects</a></li><li><a href="/research/">Research</a></li><li><a href="/education/">Education</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+</div></header>
+<main id="main"><div class="wrap page-head"><a class="crumb" href="/projects/">&larr; Projects</a><h1>LLM Evaluation Lab</h1><p>An app that asks language models the same questions with known answers, scores every reply, and shows how certain the difference between them is.</p></div><div class="wrap" style="padding-bottom:var(--gap)">
+<div class="prose"><p>"Which model is better?" is often answered with a single average, which hides failed requests, small samples and chance. This project measures the difference on identical questions and shows its uncertainty.</p><p>Visitors can explore a saved benchmark of two real models, read every wrong answer, or run a clearly labeled simulated comparison in the browser.</p>
+<ul class="actions"><li><a class="button primary" href="https://nathan-llm-evaluation-lab.streamlit.app">Open the live demo</a></li><li><a class="button" href="https://github.com/gonzaleznathan/llm-evaluation-lab">View the code</a></li></ul>
+<h2>Evaluation results</h2><p>Two open models ran locally on an Apple M1 Pro on 23 December 2026, one trial each at temperature 0.</p><div class="table" tabindex="0" role="region" aria-label="Table, scrolls sideways if wide"><table><thead><tr><th scope="col"></th><th scope="col">qwen2.5:1.5b</th><th scope="col">qwen2.5:7b</th></tr></thead><tbody><tr><td>Correct</td><td>52 / 72</td><td>59 / 72</td></tr><tr><td>Accuracy</td><td>72.2%</td><td>81.9%</td></tr><tr><td>Classification (24)</td><td>70.8%</td><td>83.3%</td></tr><tr><td>JSON extraction (24)</td><td>100.0%</td><td>95.8%</td></tr><tr><td>Numeric questions (24)</td><td>45.8%</td><td>66.7%</td></tr><tr><td>Median reply</td><td>136 ms</td><td>497 ms</td></tr></tbody></table></div><figure class="interval"><figcaption>The larger model scored 9.7 points higher</figcaption>
+<div class="plot" role="img" aria-label="Difference 9.7 points, 95% interval 1.4 to 18.1">
+<span class="zero" style="left:16.67%"></span><span class="range" style="left:21.33%;width:55.67%"></span>
+<span class="dot" style="left:49.00%"></span><span class="tick" style="left:16.67%">0</span><span class="tick" style="left:50.00%">10</span><span class="tick" style="left:83.33%">20</span></div><p class="note">Percentage-point difference with its 95% interval. McNemar&#x27;s exact test gives p = 0.065, so the evidence is borderline.</p></figure>
+<h2>Methodology</h2><ul><li><strong>Known answers.</strong> 72 synthetic cases cover arithmetic, classification and JSON extraction. Each answer comes from the record or rule that produced the question, so no model grades itself.</li><li><strong>Paired design.</strong> Both models answer the same cases, which removes the effect of some questions being harder than others.</li><li><strong>Honest uncertainty.</strong> A 95% paired bootstrap interval is reported beside McNemar's exact test.</li><li><strong>Failures count.</strong> Timeouts and errors stay visible and lower the all-attempt success rate.</li></ul>
+<h2>Architecture</h2><ol class="flow"><li>Validated, hashed dataset</li><li>Budget check before every call</li><li>Offline or Ollama model adapter</li><li>Pure scoring functions</li><li>SQLite, statistics and reports</li></ol><p>Settings are saved before the first request, and each outcome is stored as it arrives, so a stopped run still shows exactly what happened. Model replies are treated as data and never executed.</p>
+<h2>Technologies</h2><p>Python, Streamlit, Pydantic, pandas, NumPy, Plotly, SQLite, Ollama, pytest, GitHub Actions</p>
+<h2>Screenshots</h2><div class="shots"><figure><img src="/assets/img/lab-compare.webp" width="1268" height="736" alt="Compare screen with a table of accuracy, valid JSON, latency and cost for two Qwen models" loading="lazy" decoding="async"><figcaption>Compare: the finding is stated in plain English, with its uncertainty.</figcaption></figure><figure><img src="/assets/img/lab-failures.webp" width="1268" height="736" alt="Failure explorer listing wrong answers with the expected value and the model&#x27;s reply" loading="lazy" decoding="async"><figcaption>Failure explorer: every wrong answer, with what was expected and why it failed.</figcaption></figure><figure><img src="/assets/img/lab-overview.webp" width="1268" height="736" alt="Overview screen showing the saved benchmark, 72.2 percent against 81.9 percent" loading="lazy" decoding="async"><figcaption>Overview: the saved benchmark opens first.</figcaption></figure></div>
+<h2>Limitations</h2><ul><li>Synthetic templates are narrow, so doing well here does not mean doing well on real work.</li><li>72 cases can show large differences, not small ones.</li><li>The interval covers the choice of cases, not different prompts, model versions or computers.</li></ul>
+<h2>Future improvements</h2><ul><li>Harder JSON and arithmetic cases to sharpen the borderline result.</li><li>Cases drawn from openly licensed real text.</li><li>A test of how much results change with prompt wording.</li></ul>
+<p class="small muted">An independent portfolio project built with AI assistance, not a production service. Cover image by <a href="https://unsplash.com/photos/balance-scale-with-spheres-on-marble-p8JbzOUwdjg">Myles Bloomfield</a>.</p></div></div></main>
+<footer class="site-footer"><div class="wrap"><p>&copy; 2026 Nathan Gonzalez</p><ul><li><a href="https://www.linkedin.com/in/gonzaleznathan/">LinkedIn</a></li><li><a href="https://github.com/gonzaleznathan">GitHub</a></li></ul></div></footer>
+</body>
+</html>
