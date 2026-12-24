@@ -1,0 +1,119 @@
+{
+  "status": "published",
+  "slug": "stu-ai-data-scientist",
+  "title": "Stu",
+  "summary": "An AI data scientist that checks its own work. A language model plans and explains the analysis; tested Python code does the math and checks every number the model writes.",
+  "image": {
+    "file": "stu-cover",
+    "alt": "Stu flagging an AI sentence that attached two real numbers to the wrong groups"
+  },
+  "repo": "https://github.com/gonzaleznathan/stu-ai-data-scientist",
+  "demo": "https://stu-ai-data-scientist.streamlit.app",
+  "description": [
+    "Language models write confident explanations of data, and sometimes the numbers are wrong. In one test, a model reported that tutored students studied more. Both numbers were real, but it had swapped the groups. Stu is built to catch mistakes like that one.",
+    "Ask a question about a dataset in plain English. The model can only choose from six approved analysis tools, nothing runs until a person approves the plan, and questions the data can't answer are declined.",
+    "The live demo replaces the model with simple written rules, and says so. Choose **Real AI answers** in its sidebar to see saved answers from real models, including mistakes Stu caught."
+  ],
+  "screenshots": [
+    {
+      "file": "stu-caught",
+      "alt": "Saved answer from qwen2.5:7b with a red warning that a number belongs to the other group",
+      "caption": "The check: a real AI mistake, flagged beside the value Python computed. The students are synthetic."
+    },
+    {
+      "file": "stu-plan",
+      "alt": "Plan proposed by qwen3.5:9b to predict subscriptions, with the call_seconds column left out because it gives the answer away",
+      "caption": "The plan: a column that gives the answer away is removed, and nothing runs without approval."
+    },
+    {
+      "file": "stu-answer",
+      "alt": "Box plot of body mass for three penguin species, with Gentoo penguins clearly heavier",
+      "caption": "The answer: every chart is drawn from computed results. Here, body mass for three penguin species."
+    }
+  ],
+  "architecture": {
+    "flow": [
+      "CSV checks and data quality report",
+      "Model proposes a plan from six tools",
+      "Python checks for leakage, and a person approves",
+      "Tested Python runs the analysis",
+      "Model explains, Python checks each number"
+    ],
+    "text": [
+      "The model returns only a structured plan and sentences. Code it writes is never run. Every step is kept in a visible record and a downloadable report."
+    ]
+  },
+  "technologies": [
+    "Python",
+    "Streamlit",
+    "pandas",
+    "scikit-learn",
+    "statsmodels",
+    "SciPy",
+    "Plotly",
+    "Ollama",
+    "pytest",
+    "GitHub Actions"
+  ],
+  "methodology": [
+    "**Questions fixed first.** 40 questions, their answer key and the scoring rules were committed before any model saw them. 28 can be answered from the data and 12 cannot.",
+    "**Independent answers.** Key numbers come from separate code, not from Stu's own tools.",
+    "**Tested statistics.** The tools are checked against published results, hand-worked examples and planted effects, including the 1908 sleep data from the paper that introduced the t-test.",
+    "**Honest predictions.** Models must beat a simple baseline on rows they have not seen."
+  ],
+  "evaluation": {
+    "text": [
+      "Three open models ran locally on an Apple M1 Pro on 23 December 2026, one run each at temperature 0. The smallest was clearly worse at choosing analyses. The gap between the two larger models could be chance (p = 0.125).",
+      "These are the scores under the original rules. Reading every answer then showed that the first version of the checker missed some mistakes, including the swapped groups above. It was improved, and the [case study](https://github.com/gonzaleznathan/stu-ai-data-scientist/blob/main/docs/case_study.md) reports both sets of scores."
+    ],
+    "table": [
+      [
+        "",
+        "qwen2.5:1.5b",
+        "qwen2.5:7b",
+        "qwen3.5:9b"
+      ],
+      [
+        "Right analysis",
+        "10 / 28",
+        "24 / 28",
+        "28 / 28"
+      ],
+      [
+        "Correct numbers",
+        "19 / 28",
+        "22 / 28",
+        "26 / 28"
+      ],
+      [
+        "Declined when it should",
+        "8 / 12",
+        "11 / 12",
+        "12 / 12"
+      ],
+      [
+        "Median time to plan",
+        "1.3 s",
+        "3.1 s",
+        "6.3 s"
+      ],
+      [
+        "Median time to explain",
+        "3.6 s",
+        "7.7 s",
+        "8.6 s"
+      ]
+    ]
+  },
+  "limitations": [
+    "The checker finds wrong numbers far better than misleading sentences.",
+    "It was improved using the same answers that exposed its mistakes, so its accuracy on new answers has not been measured.",
+    "40 questions on four datasets can show large differences, not small ones."
+  ],
+  "future": [
+    "Measure the improved checker on new questions.",
+    "Label yes/no groups in words, to prevent swapped groups in the first place.",
+    "Test whether the explanations help people who are new to statistics."
+  ],
+  "note": "An independent portfolio project, not a production service. \"Stu\" is short for \"Student\", the pen name William Sealy Gosset used when he published the t-test."
+}
