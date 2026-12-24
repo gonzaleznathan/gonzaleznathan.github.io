@@ -4,11 +4,11 @@
   "title": "Stu",
   "summary": "An AI data scientist that checks its own work. A language model plans and explains the analysis; tested Python code does the math and checks every number the model writes.",
   "image": {
-    "file": "stu-ai-data-scientist",
-    "alt": "Rows of colorful wooden beads on an abacus",
+    "file": "stu-barley",
+    "alt": "A single head of barley against a black background",
     "credit": [
-      "Crissy Jarvis",
-      "https://unsplash.com/photos/brown-abaca-gdL-UZfnD3I"
+      "Marek Studzinski",
+      "https://unsplash.com/photos/a-close-up-of-a-stalk-of-wheat-on-a-black-background-9e6rFaC1O2Q"
     ]
   },
   "repo": "https://github.com/gonzaleznathan/stu-ai-data-scientist",
@@ -119,5 +119,5 @@
     "Label yes/no groups in words, to prevent swapped groups in the first place.",
     "Test whether the explanations help people who are new to statistics."
   ],
-  "note": "An independent portfolio project, not a production service. \"Stu\" is short for \"Student\", the pen name William Sealy Gosset used when he published the t-test."
+  "note": "An independent portfolio project, not a production service. \"Stu\" is short for \"Student\", the pen name William Sealy Gosset used when he published the t-test in 1908. He worked at the Guinness brewery, which is why the cover shows barley."
 }

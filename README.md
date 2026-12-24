@@ -33,4 +33,4 @@ Projects marked `draft` never appear on the site.
 
 ## Credits
 
-Font: [Inter](https://github.com/rsms/inter), SIL Open Font License. Photos: Unsplash; LLM Evaluation Lab image by [Myles Bloomfield](https://unsplash.com/photos/balance-scale-with-spheres-on-marble-p8JbzOUwdjg); Stu image by [Crissy Jarvis](https://unsplash.com/photos/brown-abaca-gdL-UZfnD3I). Original images are kept in `images/`.
+Font: [Inter](https://github.com/rsms/inter), SIL Open Font License. Photos: Unsplash; LLM Evaluation Lab image by [Myles Bloomfield](https://unsplash.com/photos/balance-scale-with-spheres-on-marble-p8JbzOUwdjg); Stu image by [Marek Studzinski](https://unsplash.com/photos/a-close-up-of-a-stalk-of-wheat-on-a-black-background-9e6rFaC1O2Q). Original images are kept in `images/`.
