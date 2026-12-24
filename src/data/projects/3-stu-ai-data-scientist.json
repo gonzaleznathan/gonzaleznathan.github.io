@@ -4,8 +4,12 @@
   "title": "Stu",
   "summary": "An AI data scientist that checks its own work. A language model plans and explains the analysis; tested Python code does the math and checks every number the model writes.",
   "image": {
-    "file": "stu-cover",
-    "alt": "Stu flagging an AI sentence that attached two real numbers to the wrong groups"
+    "file": "stu-ai-data-scientist",
+    "alt": "Rows of colorful wooden beads on an abacus",
+    "credit": [
+      "Crissy Jarvis",
+      "https://unsplash.com/photos/brown-abaca-gdL-UZfnD3I"
+    ]
   },
   "repo": "https://github.com/gonzaleznathan/stu-ai-data-scientist",
   "demo": "https://stu-ai-data-scientist.streamlit.app",
